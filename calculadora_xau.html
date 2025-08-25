@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora XAU/USD</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e6f0ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #004080;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .resultado {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Calculadora XAU/USD</h2>
+    <input type="number" id="precoA" placeholder="Preço A (ex: 3363.41)" step="0.01"><br>
+    <input type="number" id="precoB" placeholder="Preço B (ex: 3332.30)" step="0.01"><br>
+    <input type="number" id="lotes" placeholder="Lotes (ex: 0.01)" step="0.01"><br>
+    <button onclick="calcular()">Calcular</button>
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      const precoA = parseFloat(document.getElementById("precoA").value);
+      const precoB = parseFloat(document.getElementById("precoB").value);
+      const lotes = parseFloat(document.getElementById("lotes").value);
+
+      if (isNaN(precoA) || isNaN(precoB) || isNaN(lotes)) {
+        document.getElementById("resultado").innerHTML = "⚠️ Preencha todos os campos corretamente.";
+        return;
+      }
+
+      const diff = Math.abs(precoA - precoB);
+      const valor = diff * (lotes * 100);
+
+      document.getElementById("resultado").innerHTML = `
+        📍 Diferença: <b>${diff.toFixed(2)}</b> pontos<br>
+        💵 Resultado: <b>$${valor.toFixed(2)}</b>
+      `;
+    }
+  </script>
+</body>
+</html>
